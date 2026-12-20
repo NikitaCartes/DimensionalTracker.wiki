@@ -1,5 +1,9 @@
 # Dimensional Tracker
 
+<!-- site-link -->
+This wiki is also on the [wiki site](https://nikitacartes.github.io/NikitaCartesWiki/Dimensional-Tracker/) with a Russian translation.
+<!-- /site-link -->
+
 Colors player nicknames based on the dimension they are in, using vanilla
 scoreboard teams. Server-side only — no client installation required.
 
