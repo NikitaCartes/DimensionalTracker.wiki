@@ -1,62 +1,49 @@
+---
+source: 55761c51a788608858b48ba373abf7f9adfcaf33
+---
+
 # Dimensional Tracker
 
-<!-- site-link -->
-This wiki is also on the [wiki site](https://nikitacartes.github.io/NikitaCartesWiki/Dimensional-Tracker/) with a Russian translation.
-<!-- /site-link -->
+Красит ники игроков в зависимости от измерения, в котором они находятся, через ванильные команды scoreboard. Только для сервера — установка на клиенте не нужна.
 
-Colors player nicknames based on the dimension they are in, using vanilla
-scoreboard teams. Server-side only — no client installation required.
+Дополнительно показывает текущее измерение как текстовые плейсхолдеры (только Fabric, требуется [Text Placeholder API](https://modrinth.com/mod/placeholder-api)) и считает время, которое каждый игрок проводит в каждом измерении (только Fabric, требуется [Polymer](https://modrinth.com/mod/polymer)).
 
-Optionally exposes the current dimension as text placeholders (Fabric only,
-requires [Text Placeholder API](https://modrinth.com/mod/placeholder-api)) and
-counts the time each player spends in each dimension (Fabric only, requires
-[Polymer](https://modrinth.com/mod/polymer)).
+## Цвета по умолчанию
 
-## Default colors
+| Измерение  | Команда                 | Цвет             |
+|------------|-------------------------|------------------|
+| Обычный мир | `dimTracker.overworld`  | Тёмно-зелёный    |
+| Нижний мир  | `dimTracker.the_nether` | Тёмно-красный    |
+| Край        | `dimTracker.the_end`    | Тёмно-фиолетовый |
 
-| Dimension  | Team                    | Color       |
-|------------|-------------------------|-------------|
-| Overworld  | `dimTracker.overworld`  | Dark green  |
-| The Nether | `dimTracker.the_nether` | Dark red    |
-| The End    | `dimTracker.the_end`    | Dark purple |
+## Команды
 
-## Teams
+Мод переводит каждого игрока в команду `dimTracker.<измерение>` для его текущего измерения, когда игрок заходит, возрождается или меняет измерение. Если команды не существует, мод создаёт её. Три ванильные команды получают цвета из таблицы выше. Команды других измерений цвета не получают.
 
-The mod moves each player into the `dimTracker.<dimension>` team for their
-current dimension when they join, respawn or change dimension. When the team
-does not exist, the mod creates it. The three vanilla teams get the colors
-above. Teams of other dimensions get no color.
+Имя команды строится из id измерения:
 
-The team name is built from the dimension id:
+- Пространство имён `minecraft` отбрасывается: `minecraft:overworld` становится `dimTracker.overworld`
+- Другие пространства имён соединяются через `_`, а `/` заменяется на `_`: `mymod:arena` становится `dimTracker.mymod_arena`, `mymod:deep/dark` становится `dimTracker.mymod_deep_dark`.
 
-- The `minecraft` namespace is dropped: `minecraft:overworld` becomes `dimTracker.overworld`
-- Other namespaces are joined with `_`, and `/` becomes `_`: `mymod:arena` becomes `dimTracker.mymod_arena`, `mymod:deep/dark` becomes `dimTracker.mymod_deep_dark`.
+Как настроить:
 
-To customize:
+- Меняйте цвет, префикс или суффикс команды ванильной [командой `/team`](https://minecraft.wiki/w/Commands/team). Мод не перезаписывает эти изменения.
+- Чтобы исключить игрока из отслеживания, добавьте его в любую команду, имя которой **не** начинается с `dimTracker.` — мод не трогает таких игроков.
 
-- Change a team's color, prefix or suffix with the vanilla
-  [`/team` command](https://minecraft.wiki/w/Commands/team). The mod does not
-  overwrite these changes.
-- To opt a player out of tracking, put them in any team **not** named
-  `dimTracker.*` — the mod leaves those players alone.
+## Настройки
 
-## Settings
+Файл конфигурации создаётся при первом запуске по пути
+`<папка игры>/config/DimensionalTracker.properties`. Изменения вступают в силу после перезапуска.
 
-The config file is created on first launch at
-`<game directory>/config/DimensionalTracker.properties`. Changes take effect
-after a restart.
+| Параметр              | По умолчанию | Описание                                                                                          |
+|-----------------------|--------------|---------------------------------------------------------------------------------------------------|
+| `enable-teams`        | `true`       | Отслеживать игроков и назначать им команды `dimTracker.<измерение>`.                              |
+| `enable-placeholders` | `true`       | Регистрировать плейсхолдеры ниже. Только Fabric + Text Placeholder API; иначе параметр игнорируется. |
+| `enable-time-stats`   | `true`       | Регистрировать статистику времени ниже. Только Fabric + Polymer; иначе параметр игнорируется.     |
 
-| Option                | Default | Description                                                                             |
-|-----------------------|---------|-----------------------------------------------------------------------------------------|
-| `enable-teams`        | `true`  | Track players and assign them to `dimTracker.<dimension>` teams.                        |
-| `enable-placeholders` | `true`  | Register the placeholders below. Fabric + Text Placeholder API only; ignored otherwise. |
-| `enable-time-stats`   | `true`  | Register the time statistics below. Fabric + Polymer only; ignored otherwise.           |
+### Записи измерений
 
-### Dimension entries
-
-Each dimension can define `color`, `name` and `id`, keyed by the dimension
-part of the team name (`overworld`, `the_nether`, `mymod_arena`). These feed
-the placeholders and the names of the time statistics. Defaults:
+Для каждого измерения можно задать `color`, `name` и `id` по ключу — части имени команды для измерения (`overworld`, `the_nether`, `mymod_arena`). Эти значения используются в плейсхолдерах и названиях статистики времени. Значения по умолчанию:
 
 ```properties
 overworld.color=#00AA00
@@ -72,45 +59,42 @@ the_end.name=The End
 the_end.id=minecraft:the_end
 ```
 
-Add a block with the same `<dimension>.color/.name/.id` pattern for any other
-dimension you want to expose.
+Добавьте блок с тем же шаблоном `<измерение>.color/.name/.id` для любого другого измерения, которое хотите показать.
 
-## Placeholders (Fabric only)
+## Плейсхолдеры (только Fabric)
 
-Requires [Text Placeholder API](https://modrinth.com/mod/placeholder-api).
+Требуется [Text Placeholder API](https://modrinth.com/mod/placeholder-api).
 
-| Placeholder                               | Returns                                    |
-|-------------------------------------------|--------------------------------------------|
-| `%dimensional-tracker:dimension_color%`   | The `color` of the player's dimension      |
-| `%dimensional-tracker:dimension_name%`    | The `name` of the player's dimension       |
-| `%dimensional-tracker:dimension_id%`      | The `id` of the player's dimension         |
+| Плейсхолдер                                | Возвращает                                    |
+|--------------------------------------------|-----------------------------------------------|
+| `%dimensional-tracker:dimension_color%`    | `color` измерения игрока                      |
+| `%dimensional-tracker:dimension_name%`     | `name` измерения игрока                       |
+| `%dimensional-tracker:dimension_id%`       | `id` измерения игрока                         |
 
-## Time statistics (Fabric only)
+## Статистика времени (только Fabric)
 
-Requires [Polymer](https://modrinth.com/mod/polymer).
+Требуется [Polymer](https://modrinth.com/mod/polymer).
 
-The mod adds one statistic "Time in &lt;name&gt;" for each dimension in the
-config file. The statistic counts the time that each player spends in that
-dimension.
+Мод добавляет по одной статистике «Время в &lt;имя&gt;» для каждого измерения из файла конфигурации. Статистика считает время, которое каждый игрок проводит в этом измерении.
 
-- Scoreboard criterion: `minecraft.custom:dimensionaltracker.time_<dimension>`, for example `minecraft.custom:dimensionaltracker.time_the_nether`
-- To see the values, use `/polymer stats minecraft:custom` or a scoreboard objective with the criterion above
-- To count a non-vanilla dimension, add `<dimension>.name` to the config file.
+- Критерий scoreboard: `minecraft.custom:dimensionaltracker.time_<dimension>`, например `minecraft.custom:dimensionaltracker.time_the_nether`
+- Чтобы увидеть значения, используйте `/polymer stats minecraft:custom` или цель scoreboard с критерием выше
+- Чтобы считать неванильное измерение, добавьте `<dimension>.name` в файл конфигурации.
 
-## Supported versions
+## Поддерживаемые версии
 
 - Fabric: 1.20 - 1.21.10, 1.21.11, 26.1, 26.2+
 - NeoForge: 1.21 - 1.21.10, 1.21.11, 26.1, 26.2+
 - Forge: 1.20.1
-- Placeholders and time statistics are available on Fabric only.
+- Плейсхолдеры и статистика времени доступны только на Fabric.
 
-## Links
+## Ссылки
 
 - [GitHub](https://github.com/NikitaCartes/DimensionalTracker)
 - [Modrinth](https://modrinth.com/mod/dimensionaltracker)
 - [CurseForge](https://legacy.curseforge.com/minecraft/mc-mods/dimensional-tracker)
 - [Discord](https://discord.gg/UY4nhvUzaK)
 
-## Changelog
+## Список изменений
 
-The changelog is on a separate page: [Changelog](Changelog).
+Список изменений находится на отдельной странице: [Список изменений](Changelog).

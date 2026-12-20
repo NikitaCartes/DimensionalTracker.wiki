@@ -1,94 +1,98 @@
-# Dimensional Tracker changelog
+---
+source: 1f6314a0396a5395027ec9fd9d71a7e8a8d2b571
+---
+
+# Список изменений
 
 [Dimensional Tracker](Home)
 
 ## [1.7.1] - 2026-12-17
 
-### Added
+### Добавлено
 
-- "Time in &lt;dimension&gt;" statistics on Fabric with [Polymer](https://modrinth.com/mod/polymer), and the option `enable-time-stats`.
-- Forge 1.20.1 support.
+- Статистика «Время в &lt;измерении&gt;» на Fabric с [Polymer](https://modrinth.com/mod/polymer) и параметр `enable-time-stats`.
+- Поддержка Forge 1.20.1.
 
 ## [1.6.1] - 2026-12-11
 
-### Added
+### Добавлено
 
-- Minecraft 26.4 support.
+- Поддержка Minecraft 26.4.
 
-### Fixed
+### Исправлено
 
-- Placeholders failed with `IllegalAccessError` on Fabric 1.21 - 1.21.10.
+- Плейсхолдеры падали с `IllegalAccessError` на Fabric 1.21 - 1.21.10.
 
 ## [1.6.0] - 2026-10-04
 
-### Added
+### Добавлено
 
-- Minecraft 26.3 support.
+- Поддержка Minecraft 26.3.
 
-### Changed
+### Изменено
 
-- Team names of non-vanilla dimensions include the namespace: `mymod:arena` uses `dimTracker.mymod_arena`.
-- The mod creates a deleted or missing team again when a player enters its dimension, and keeps manual color changes.
+- Имена команд неванильных измерений включают пространство имён: `mymod:arena` использует `dimTracker.mymod_arena`.
+- Мод снова создаёт удалённую или отсутствующую команду, когда игрок входит в её измерение, и сохраняет изменения цвета, сделанные вручную.
 
-### Fixed
+### Исправлено
 
-- Placeholders read the player dimension outside the server thread (Fabric).
+- Плейсхолдеры читают измерение игрока вне потока сервера (Fabric).
 
 ## [1.5.1] - 2026-08-16
 
-### Added
+### Добавлено
 
-- Builds for Fabric 1.20 - 1.21.11 and NeoForge 1.21 - 1.21.11.
+- Сборки для Fabric 1.20 - 1.21.11 и NeoForge 1.21 - 1.21.11.
 
 ## [1.5.0] - 2026-04-19
 
-### Added
+### Добавлено
 
-- Minecraft 26.1 and 26.2 support.
-- NeoForge support.
+- Поддержка Minecraft 26.1 и 26.2.
+- Поддержка NeoForge.
 
 ## [1.4.1] - 2025-03-09
 
-### Fixed
+### Исправлено
 
-- A conflict of the mixin config file name with other mods.
+- Конфликт имени файла конфигурации миксинов с другими модами.
 
 ## [1.4.0] - 2025-03-06
 
-### Added
+### Добавлено
 
-- Placeholders for [Text Placeholder API](https://modrinth.com/mod/placeholder-api).
-- The config file `config/DimensionalTracker.properties` with `enable-teams`, `enable-placeholders` and the dimension entries.
+- Плейсхолдеры для [Text Placeholder API](https://modrinth.com/mod/placeholder-api).
+- Файл конфигурации `config/DimensionalTracker.properties` с параметрами `enable-teams`, `enable-placeholders` и записями измерений.
 
-### Changed
+### Изменено
 
-- The minimum Minecraft version is 1.21.
+- Минимальная версия Minecraft — 1.21.
 
 ## [1.3.0] - 2024-01-28
 
-### Fixed
+### Исправлено
 
-- A player who moves to a dimension without a team leaves the old `dimTracker.*` team.
+- Игрок, переходящий в измерение без команды, покидает старую команду `dimTracker.*`.
 
 ## [1.2.0] - 2023-11-27
 
-### Added
+### Добавлено
 
-- Support for non-vanilla dimensions: create a team `dimTracker.<dimension>`.
+- Поддержка неванильных измерений: создаётся команда `dimTracker.<измерение>`.
 
-### Changed
+### Изменено
 
-- The teams `dimTracker.nether` and `dimTracker.end` are renamed to `dimTracker.the_nether` and `dimTracker.the_end`.
-- Teams stay after a server stop, and players in other teams are left alone.
+- Команды `dimTracker.nether` и `dimTracker.end` переименованы в `dimTracker.the_nether` и `dimTracker.the_end`.
+- Команды сохраняются после остановки сервера, а игроков в других командах мод не трогает.
 
 ## [1.1.0] - 2023-11-21
 
-### Fixed
+### Исправлено
 
-- A rare `ConcurrentModificationException`.
+- Редкое `ConcurrentModificationException`.
 
 ## [1.0.0] - 2023-11-19
 
-### Added
+### Добавлено
 
-- First release for Fabric 1.20 - 1.20.2.
+- Первый выпуск для Fabric 1.20 - 1.20.2.
