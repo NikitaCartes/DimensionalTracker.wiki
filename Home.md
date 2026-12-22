@@ -108,7 +108,7 @@ dimension.
 
 - [GitHub](https://github.com/NikitaCartes/DimensionalTracker)
 - [Modrinth](https://modrinth.com/mod/dimensionaltracker)
-- [CurseForge](https://legacy.curseforge.com/minecraft/mc-mods/dimensional-tracker)
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/dimensional-tracker)
 - [Discord](https://discord.gg/UY4nhvUzaK)
 
 ## Changelog
