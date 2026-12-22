@@ -5,12 +5,12 @@ This wiki is also on the [wiki site](https://nikitacartes.github.io/NikitaCartes
 <!-- /site-link -->
 
 Colors player nicknames based on the dimension they are in, using vanilla
-scoreboard teams. Server-side only — no client installation required.
+scoreboard teams. Server-side only. No client installation is necessary.
 
-Optionally exposes the current dimension as text placeholders (Fabric only,
-requires [Text Placeholder API](https://modrinth.com/mod/placeholder-api)) and
-counts the time each player spends in each dimension (Fabric only, requires
-[Polymer](https://modrinth.com/mod/polymer)).
+The mod can also give the current dimension as text placeholders (Fabric only,
+requires [Text Placeholder API](https://modrinth.com/mod/placeholder-api)). The
+mod can also count the time that each player spends in each dimension (Fabric only,
+requires [Polymer](https://modrinth.com/mod/polymer)).
 
 ## Default colors
 
@@ -24,8 +24,8 @@ counts the time each player spends in each dimension (Fabric only, requires
 
 The mod moves each player into the `dimTracker.<dimension>` team for their
 current dimension when they join, respawn or change dimension. When the team
-does not exist, the mod creates it. The three vanilla teams get the colors
-above. Teams of other dimensions get no color.
+does not exist, the mod creates it. The teams of the three vanilla dimensions
+get the colors above. Teams of other dimensions get no color.
 
 The team name is built from the dimension id:
 
@@ -38,7 +38,7 @@ To customize:
   [`/team` command](https://minecraft.wiki/w/Commands/team). The mod does not
   overwrite these changes.
 - To opt a player out of tracking, put them in any team **not** named
-  `dimTracker.*` — the mod leaves those players alone.
+  `dimTracker.*`. The mod leaves those players alone.
 
 ## Settings
 
@@ -49,14 +49,14 @@ after a restart.
 | Option                | Default | Description                                                                             |
 |-----------------------|---------|-----------------------------------------------------------------------------------------|
 | `enable-teams`        | `true`  | Track players and assign them to `dimTracker.<dimension>` teams.                        |
-| `enable-placeholders` | `true`  | Register the placeholders below. Fabric + Text Placeholder API only; ignored otherwise. |
-| `enable-time-stats`   | `true`  | Register the time statistics below. Fabric + Polymer only; ignored otherwise.           |
+| `enable-placeholders` | `true`  | Register the placeholders below. Fabric + Text Placeholder API only. Otherwise ignored. |
+| `enable-time-stats`   | `true`  | Register the time statistics below. Fabric + Polymer only. Otherwise ignored.           |
 
 ### Dimension entries
 
 Each dimension can define `color`, `name` and `id`, keyed by the dimension
-part of the team name (`overworld`, `the_nether`, `mymod_arena`). These feed
-the placeholders and the names of the time statistics. Defaults:
+part of the team name (`overworld`, `the_nether`, `mymod_arena`). The
+placeholders and the names of the time statistics use these values. Defaults:
 
 ```properties
 overworld.color=#00AA00
@@ -72,8 +72,8 @@ the_end.name=The End
 the_end.id=minecraft:the_end
 ```
 
-Add a block with the same `<dimension>.color/.name/.id` pattern for any other
-dimension you want to expose.
+For each other dimension to expose, add a block with the same
+`<dimension>.color/.name/.id` pattern.
 
 ## Placeholders (Fabric only)
 
