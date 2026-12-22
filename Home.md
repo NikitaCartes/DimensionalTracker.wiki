@@ -1,5 +1,5 @@
 ---
-source: d00e7e087823ab93d7239436f3f43cb0248e1ca4
+source: 0e64b5e664d3c089a0272bc3959e5431f9ea7f86
 ---
 
 # Dimensional Tracker
@@ -92,7 +92,7 @@ the_end.id=minecraft:the_end
 
 - [GitHub](https://github.com/NikitaCartes/DimensionalTracker)
 - [Modrinth](https://modrinth.com/mod/dimensionaltracker)
-- [CurseForge](https://legacy.curseforge.com/minecraft/mc-mods/dimensional-tracker)
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/dimensional-tracker)
 - [Discord](https://discord.gg/UY4nhvUzaK)
 
 ## Список изменений
